@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى أغلى ما أملك ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at center, #2b0718 0%, #120209 65%, #070003 100%);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* خلفية "بحبك" بأكثر من 100 لغة */
+    #love-bg {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .floating-love {
+      position: absolute;
+      color: rgba(255, 105, 150, 0.16);
+      font-weight: 700;
+      white-space: nowrap;
+      user-select: none;
+      animation: floatUp linear infinite;
+      text-shadow: 0 0 8px rgba(255, 50, 100, 0.25);
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) scale(0.9);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-15vh) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* شاشة القفل */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 2, 7, 0.92);
+      backdrop-filter: blur(12px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      padding: 20px;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #lock-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .lock-card {
+      background: linear-gradient(145deg, rgba(65, 12, 35, 0.85), rgba(30, 5, 16, 0.95));
+      border: 1px solid rgba(255, 120, 160, 0.35);
+      border-radius: 24px;
+      padding: 40px 30px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(255, 51, 102, 0.2);
+    }
+
+    .heart-pulse {
+      font-size: 52px;
+      display: inline-block;
+      animation: pulse 1.4s infinite;
+      margin-bottom: 12px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    .lock-card h2 {
+      font-size: 24px;
+      margin-bottom: 8px;
+      color: #ffccd9;
+    }
+
+    .lock-card p {
+      font-size: 14px;
+      color: #d99bb0;
+      margin-bottom: 24px;
+    }
+
+    .lock-card input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 130, 170, 0.4);
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      font-size: 18px;
+      text-align: center;
+      font-family: inherit;
+      outline: none;
+      margin-bottom: 16px;
+      transition: border-color 0.3s;
+    }
+
+    .lock-card input:focus {
+      border-color: #ff4d88;
+      box-shadow: 0 0 15px rgba(255, 77, 136, 0.35);
+    }
+
+    .lock-card button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff2e63, #d6004c);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .lock-card button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 46, 99, 0.5);
+    }
+
+    #error-msg {
+      color: #ff6b8b;
+      font-size: 14px;
+      margin-top: 12px;
+      min-height: 20px;
+    }
+
+    /* المحتوى الرئيسي */
+    #main-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 20px 70px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* إطار الصورة */
+    .photo-frame {
+      width: 185px;
+      height: 185px;
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(135deg, #ff7597, #ffd166, #ff2e63);
+      box-shadow: 0 0 35px rgba(255, 65, 115, 0.45);
+      margin-bottom: 22px;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      background: #1f0510;
+    }
+
+    .title-name {
+      font-family: 'Amiri', serif;
+      font-size: 38px;
+      color: #ffd6e0;
+      text-shadow: 0 2px 15px rgba(255, 77, 136, 0.5);
+      margin-bottom: 8px;
+    }
+
+    .subtitle-song {
+      font-size: 14px;
+      color: #ff9ebb;
+      margin-bottom: 28px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 6px 16px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 158, 187, 0.25);
+    }
+
+    /* صندوق الرسالة */
+    .letter-box {
+      background: rgba(38, 7, 20, 0.72);
+      border: 1px solid rgba(255, 130, 170, 0.3);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 32px 26px;
+      width: 100%;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+      margin-bottom: 30px;
+      text-align: right;
+    }
+
+    #typed-letter {
+      font-family: 'Amiri', serif;
+      font-size: 23px;
+      line-height: 2;
+      color: #fff0f4;
+      white-space: pre-wrap;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 24px;
+      background: #ff7597;
+      vertical-align: middle;
+      animation: blink 0.8s infinite;
+      margin-right: 4px;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* عدّاد أول اعتراف */
+    .counter-section {
+      width: 100%;
+      background: linear-gradient(145deg, rgba(55, 10, 30, 0.75), rgba(25, 4, 14, 0.85));
+      border: 1px solid rgba(255, 209, 102, 0.3);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .counter-section h3 {
+      font-size: 18px;
+      color: #ffd166;
+      margin-bottom: 6px;
+    }
+
+    .confession-date-label {
+      font-size: 14px;
+      color: #e0a8b8;
+      margin-bottom: 18px;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .time-box {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 120, 160, 0.25);
+      border-radius: 16px;
+      padding: 14px 8px;
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 26px;
+      font-weight: 700;
+      color: #ff85a2;
+    }
+
+    .time-box small {
+      font-size: 13px;
+      color: #f3c6d3;
+    }
+
+    /* زر التحكم في الصوت */
+    #music-toggle {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 50;
+      background: rgba(45, 8, 24, 0.85);
+      color: #ffd6e0;
+      border: 1px solid rgba(255, 120, 160, 0.4);
+      border-radius: 50px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (max-width: 520px) {
+      .title-name { font-size: 30px; }
+      #typed-letter { font-size: 20px; }
+      .timer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- خلفية بحبك بأكثر من 100 لغة -->
+  <div id="love-bg"></div>
+
+  <!-- ملف الأغنية المحلي (ضعه بجانب ملف الكود بنفس الاسم) -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="New folder/مكانك في قلبي-عمرو دياب.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- شاشة كلمة السر -->
+  <div id="lock-screen">
+    <div class="lock-card">
+      <div class="heart-pulse">❤️</div>
+      <h2>مكان خاص ليكي لوحدك</h2>
+      <p>اكتبي كلمة السر عشان تفتحي الرسالة</p>
+      <input type="password" id="password-input" placeholder="كلمة السر..." />
+      <button onclick="unlockLove()">دخول ❤️</button>
+      <div id="error-msg"></div>
+    </div>
+  </div>
+
+  <!-- المحتوى بعد فتح القفل -->
+  <div id="main-content">
+    <div class="photo-frame" id="photo-container">
+      <img id="lover-photo" src="love.jpg" alt="صورتك" onerror="document.getElementById('photo-container').style.display='none'" />
+    </div>
+
+    <h1 class="title-name" id="header-name"></h1>
+    <div class="subtitle-song">🎵 مكانك في قلبي - عمرو دياب</div>
+
+    <div class="letter-box">
+      <span id="typed-letter"></span><span class="cursor"></span>
+    </div>
+
+    <div class="counter-section">
+      <h3>✨ من أول لحظة اعترفتلك فيها بحبي ✨</h3>
+      <div class="confession-date-label" id="date-display"></div>
+      <div class="timer-grid">
+        <div class="time-box"><span id="days">0</span><small>يوم</small></div>
+        <div class="time-box"><span id="hours">0</span><small>ساعة</small></div>
+        <div class="time-box"><span id="minutes">0</span><small>دقيقة</small></div>
+        <div class="time-box"><span id="seconds">0</span><small>ثانية</small></div>
+      </div>
+    </div>
+  </div>
+
+  <button id="music-toggle" onclick="toggleMusic()">🔊 إيقاف الأغنية</button>
+
+  <script>
+    // ========================================================
+    // 👇 عدّل بياناتك هنا بسهولة 👇
+    // ========================================================
+    const PASSWORD = "772012"; // كلمة السر التي ستفتح البرنامج
+    const LOVER_NAME = "سوجي"; // اسم حبيبتك
+    const FIRST_CONFESSION_DATE = "2026-09-16T20:00:00"; // تاريخ ووقت أول اعتراف (سنة-شهر-يومTساعة:دقيقة:ثانية)
+    const DISPLAY_DATE_TEXT = "16 سبتمبر 2026"; // الشكل الذي سيظهر مكتوباً للتاريخ
+    const PHOTO_FILE = "love.jpg"; // اسم ملف صورتها في نفس المجلد
+
+    // نص رسالة الحب (سيُكتب حرفاً حرفاً تلقائياً)
+    const LOVE_MESSAGE = `إلى أغلى إنسانة في حياتي.. ${LOVER_NAME} ❤️
+
+من أول يوم شفتك فيه وحياتي اتغيرت للأجمل، وبقيتي إنتي السبب في كل ضحكة بتطلع من قلبي.
+انتي عارفة انا بحبك ازاي وزي مقولتلك قبل كده انتي بنت خالتي واختي وحبيبتي وبنتي وان شاء الله تبقي مراتي .
+بحبك انك طيبة بحب شخصيتك بحب امانتك بحب ضحكتك وبحب نكدك وبحب خناقك وبحب غيرتك وبعشق عيونك وبحب قصرك وانتي كلك ع بعضك بتاعتي فهماني.
+نفسي تبقي معايا لاخر العمر وربنا يخليكي ليا وميحرمنيش منك ي بتاعة .
+مكانك في قلبي عمره ما هيتغير ولا هياخده حد غيرك، إنتي مش بس حبيبتي، إنتي أماني وسندي وأجمل صدفة حصلتلي في الدنيا.
+
+كل ثانية بتعدي وإحنا سوا بتأكدلي إني اخترت صح، وبدعي ربنا يديمك نعمة في حياتي العمر كله.. بحبك فوق ما الكلام يقدر يوصف ❤️`;
+    // ========================================================
+
+    // كلمة "بحبك" بأكثر من 105 لغات
+    const loveLanguages = [
+      "بحبك", "I love you", "Je t'aime", "Te amo", "Ti amo", "Ich liebe dich",
+      "Eu te amo", "愛してる", "사랑해", "我爱你", "Я тебя люблю", "Seni seviyorum",
+      "Σ'αγαπώ", "Ik hou van jou", "Jag älskar dig", "Jeg elsker dig", "Jeg elsker deg",
+      "Minä rakastan sinua", "Kocham Cię", "Miluji tě", "Ľúbim ťa", "Szeretlek",
+      "Te iubesc", "Обичам те", "Volim te", "Ljubim te", "Të dua", "Es tevi mīlu",
+      "Aš tave myliu", "Ma armastan sind", "Ég elska tig", "Tá grá agam duit",
+      "Rwy'n dy garu di", "Inħobbok", "Ek is lief vir jou", "Nakupenda", "Ngiyakuthanda",
+      "Ke a go rata", "Ndinokuda", "Mo ni fe re", "Ina son ki", "A hụrụ m gị n'anya",
+      "Waan ku jeclahay", "እወድሻለሁ", "دوستت دارم", "زه تا سره مینه لرم", "میں تم سے پیار کرتا ہوں",
+      "मैं तुमसे प्यार करता हूँ", "আমি তোমায় ভালোবাসি", "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ", "હું તને પ્રેમ કરું છું",
+      "मी तुझ्यावर प्रेम करतो", "நான் உன்னை காதலிக்கிறேன்", "నేను నిన్ను ప్రేమిస్తున్నాను",
+      "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ", "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു", "මම ඔයාට ආදරෙයි",
+      "म तिमीलाई माया गर्छु", "ང་ཁྱོད་ལ་དགའ།", "ချစ်တယ်", "ខ្ញុំស្រឡាញ់អ្នក",
+      "ຂ້ອຍຮັກເຈົ້າ", "ฉันรักคุณ", "Anh yêu em", "Aku cinta kamu", "Saya cintakan awak",
+      "Mahal kita", "Tiako ianao", "Aloha wau iā ʻoe", "Aroha ahau ki a koe",
+      "Ou te alofa ia te oe", "Ofa atu", "Mi amas vin", "Maite zaitut", "T'estimo",
+      "Quérote", "Я цябе кахаю", "Я тебе кохаю", "Մենք սիրում ենք քեզ", "მიყვარხარ",
+      "Mən səni sevirəm", "Мен сені жақсы көремін", "Мен сени сүйөм", "Men seni sevaman",
+      "Men seni söýýärin", "Ман туро дӯст медорам", "Би чамд хайртай", "Kuyayki",
+      "Rohayhu", "Nimitztlazohtla", "Techihui", "Giya'i", "K'aaj a wóol",
+      "Salama", "Baraa", "M'bi fe", "Ndiyakuthanda", "Ndikukonda", "Ndimakukonda"
+    ];
+
+    // توليد الخلفية المتحركة
+    const bgContainer = document.getElementById("love-bg");
+    function createFloatingWords() {
+      for (let i = 0; i < 85; i++) {
+        const span = document.createElement("span");
+        span.className = "floating-love";
+        span.textContent = loveLanguages[i % loveLanguages.length];
+        span.style.left = Math.random() * 96 + "%";
+        span.style.fontSize = (13 + Math.random() * 16) + "px";
+        span.style.animationDuration = (14 + Math.random() * 18) + "s";
+        span.style.animationDelay = (-Math.random() * 25) + "s";
+        bgContainer.appendChild(span);
+      }
+    }
+    createFloatingWords();
+
+    // إعداد البيانات الأولية
+    document.getElementById("header-name").textContent = `❤️ ${LOVER_NAME} ❤️`;
+    document.getElementById("date-display").textContent = DISPLAY_DATE_TEXT;
+    document.getElementById("lover-photo").src = PHOTO_FILE;
+
+    const passwordInput = document.getElementById("password-input");
+    passwordInput.addEventListener("keypress", function (e) {
+      if (e.key === "Enter") unlockLove();
+    });
+
+    const bgMusic = document.getElementById("bg-music");
+    const musicToggleBtn = document.getElementById("music-toggle");
+
+    // فتح القفل وتشغيل الأغنية والرسالة
+    function unlockLove() {
+      const entered = passwordInput.value.trim();
+      const errorMsg = document.getElementById("error-msg");
+
+      if (entered === PASSWORD) {
+        errorMsg.textContent = "";
+        document.getElementById("lock-screen").classList.add("hidden");
+        document.getElementById("main-content").style.display = "flex";
+        musicToggleBtn.style.display = "block";
+
+        // تشغيل الأغنية تلقائياً
+        bgMusic.play().catch(() => {
+          musicToggleBtn.textContent = "▶️ تشغيل الأغنية";
+        });
+
+        startTypingLetter();
+        startCounter();
+      } else {
+        errorMsg.textContent = "كلمة السر غلط يا روحي.. جربي تاني ❤️";
+        passwordInput.value = "";
+        passwordInput.focus();
+      }
+    }
+
+    // زر إيقاف/تشغيل الأغنية
+    function toggleMusic() {
+      if (bgMusic.paused) {
+        bgMusic.play();
+        musicToggleBtn.textContent = "🔊 إيقاف الأغنية";
+      } else {
+        bgMusic.pause();
+        musicToggleBtn.textContent = "▶️ تشغيل الأغنية";
+      }
+    }
+
+    // كتابة الرسالة بالتدريج
+    let charIndex = 0;
+    function startTypingLetter() {
+      const target = document.getElementById("typed-letter");
+      function typeNext() {
+        if (charIndex < LOVE_MESSAGE.length) {
+          target.textContent += LOVE_MESSAGE.charAt(charIndex);
+          charIndex++;
+          setTimeout(typeNext, 45);
+        }
+      }
+      typeNext();
+    }
+
+    // عدّاد الوقت منذ أول اعتراف
+    function startCounter() {
+      const startDate = new Date(FIRST_CONFESSION_DATE).getTime();
+
+      function updateTimer() {
+        const now = Date.now();
+        const diff = Math.max(0, now - startDate);
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("days").textContent = days;
+        document.getElementById("hours").textContent = hours;
+        document.getElementById("minutes").textContent = minutes;
+        document.getElementById("seconds").textContent = seconds;
+      }
+
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    }
+  </script>
+</body>
+</html>
